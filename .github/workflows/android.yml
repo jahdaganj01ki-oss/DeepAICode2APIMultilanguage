@@ -70,7 +70,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --max-workers=2 assembleDebug
+          ./gradlew --no-daemon --max-workers=1 assembleDebug
 
       - name: Verify APK
         run: |
