@@ -1,0 +1,88 @@
+name: Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - "internal/**"
+      - "cmd/**"
+      - "main.go"
+      - "env.go"
+      - "tasks.go"
+      - "go.mod"
+      - "scripts/build-android-apk.sh"
+      - ".github/workflows/android.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ARM64 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.11"
+          cache: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+      - name: Build embedded Go gateway
+        shell: bash
+        run: |
+          mkdir -p android/app/src/main/assets/bin
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          CGO_ENABLED=0 GOOS=android GOARCH=arm64 \
+            go build -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
+              -o android/app/src/main/assets/bin/deepaicode2api \
+              .
+          file android/app/src/main/assets/bin/deepaicode2api
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=2 assembleDebug
+
+      - name: Verify APK
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" |
+            grep -E "^package: name='com.deepaicode2api.app'|^sdkVersion:'24'"
+          unzip -l "$APK" | grep "assets/bin/deepaicode2api"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

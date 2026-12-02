@@ -11,7 +11,7 @@ It reuses the API key the desktop app writes after sign-in, so no separate key i
 It is pure Go standard library, ships as a single ~10 MB binary, and has zero external
 dependencies.
 
-**[中文](README.md) / English**
+**[中文](README.md) / English / [Deutsch](README.de.md)**
 
 [![ci](https://github.com/2951461586/DeepAICode2API/actions/workflows/ci.yml/badge.svg)](https://github.com/2951461586/DeepAICode2API/actions/workflows/ci.yml) [![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev) [![deps](https://img.shields.io/badge/deps-0%20(stdlib)-00ADD8)](go.mod) [![tests](https://img.shields.io/badge/tests-684%20tests-brightgreen)](https://github.com/2951461586/DeepAICode2API/actions/workflows/ci.yml)
 [![protocol](https://img.shields.io/badge/protocol-OpenAI%20%7C%20Anthropic-6b4fbb)](#3-endpoint-reference) [![docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](docker-compose.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -1041,6 +1041,7 @@ overturned by later rechecks (trust the latest entries in `docs/changes.md` and 
 | --- | --- | --- |
 | `README.md` | Overview, endpoints, parameters, acceptance baseline, and known pitfalls (this document's Chinese original) | Maintained |
 | `README.en.md` | Complete English translation of the above (added 2026-11-22) | Maintained (kept in sync with the Chinese version) |
+| `README.de.md` | German overview of the main content (quick start, endpoints, deployment) | Maintained |
 | `docs/recon.md` | Reverse-engineering quick reference: upstream endpoints, headers, error semantics, reproduction commands (replaces HAR) | Maintained (last rechecked 2026-11-27) |
 | `docs/changes.md` | 2026-11 change log: root causes, decisions, acceptance (up to §101) | Maintained |
 | `docs/lessons.md` | **Engineering lessons**: ten stress rounds → reusable rules + pre-change checklist | Maintained |

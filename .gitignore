@@ -5,6 +5,12 @@
 /register.exe
 /bin/
 /dist/
+/android/app/src/main/assets/bin/deepaicode2api
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/*.hprof
 *.exe
 *.out
 *.test

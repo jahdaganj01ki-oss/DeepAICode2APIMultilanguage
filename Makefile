@@ -10,7 +10,7 @@ LDFLAGS := -s -w -X main.version=$(VERSION)
 
 GOFILES := find . -name '*.go' -not -path './.git/*'
 
-.PHONY: all build probe test test-race race-shim vet fmt lint cover bench docker clean
+.PHONY: all build probe test test-race race-shim vet fmt lint cover bench docker android clean
 
 all: build
 
@@ -60,6 +60,10 @@ bench:
 ## docker: 构建镜像
 docker:
 	docker build --build-arg VERSION=$(VERSION) -t deepaicode2api:$(VERSION) .
+
+## android: native Android debug APK build
+android:
+	sh scripts/build-android-apk.sh
 
 ## clean: 清理构建产物（含发布包与覆盖率文件）
 clean:
