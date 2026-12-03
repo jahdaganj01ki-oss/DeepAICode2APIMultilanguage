@@ -19,6 +19,8 @@ oder über **Extensions: Install from VSIX...** in VS Code auswählen.
 1. Öffne in der Activity Bar **DeepAI Models**.
 2. Melde dich über **Mit DeepAI anmelden** an, importiere eine lokale DeepAI-Code-
    Anmeldung oder füge einen DeepAI-API-Schlüssel direkt in der Ansicht hinzu.
+   Danach lädt die Erweiterung den aktuellen Modellkatalog und stellt alle dort
+   verfügbaren Modelle im Copilot-Modellpicker bereit.
 3. Öffne den Copilot Chat und wähle im Modellpicker **DeepAICode2API** und
    anschließend das gewünschte Modell.
 
@@ -35,7 +37,9 @@ den jeweiligen Inhaltstyp unterstützt.
 Die Erweiterung läuft als Workspace-Erweiterung im Extension Host und startet
 dort die passende mitgelieferte Gateway-Version. Damit funktioniert sie in
 lokalem VS Code sowie in GitHub Codespaces und anderen per Remote geöffneten
-Codespaces. Es ist keine Gateway-URL einzurichten.
+Codespaces. Die Gateway-Binärdatei wird versionssicher im Erweiterungsspeicher
+abgelegt, damit ein Neustart keinen noch laufenden Gateway-Prozess unterbricht.
+Es ist keine Gateway-URL einzurichten.
 
 Unterstützt werden Windows x64/ARM64, macOS x64/ARM64 und Linux x64/ARM64
 (einschließlich Codespaces). Die Erweiterung selbst benötigt keinen zusätzlichen

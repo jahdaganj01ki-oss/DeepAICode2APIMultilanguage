@@ -88,10 +88,7 @@ class SettingsViewProvider implements vscode.WebviewViewProvider {
 
   private async refreshAll(): Promise<void> {
     const endpoint = await this.gateway.ensureStarted();
-    const [models, overviewResponse] = await Promise.all([
-      this.provider.refresh(),
-      fetch(`${endpoint}/admin/api/overview`),
-    ]);
+    const overviewResponse = await fetch(`${endpoint}/admin/api/overview`);
     if (!overviewResponse.ok) {
       throw new Error(await errorMessage(overviewResponse));
     }
@@ -101,6 +98,13 @@ class SettingsViewProvider implements vscode.WebviewViewProvider {
     }
     const accountCount = typeof overview.accounts === 'number' ? overview.accounts : 0;
     const readyCount = typeof overview.ready === 'number' ? overview.ready : 0;
+    if (accountCount > 0) {
+      await this.adminRequest('/admin/api/models', {
+        method: 'POST',
+        body: JSON.stringify({}),
+      });
+    }
+    const models = await this.provider.refresh();
     await this.post({ type: 'accounts', total: accountCount, ready: readyCount });
     await this.post({ type: 'models', models: models.map(toViewModel) });
     const accountNotice = accountCount === 0

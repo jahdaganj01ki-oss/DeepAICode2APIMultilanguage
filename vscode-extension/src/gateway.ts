@@ -1,10 +1,10 @@
 import { spawn, ChildProcess } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { copyFile, chmod, mkdir } from 'node:fs/promises';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
+import { prepareGatewayBinary } from './gateway-binary';
 
 const masterKeyName = 'deepaiCopilot.gatewayMasterKey';
 const binaryStem = 'deepaicode2api';
@@ -53,12 +53,12 @@ export class GatewayProcessManager {
     const executableName = `${binaryStem}-${platform}-${architecture}${platform === 'win32' ? '.exe' : ''}`;
     const bundledPath = this.context.asAbsolutePath(path.join('resources', 'bin', executableName));
     const storagePath = this.context.globalStorageUri.fsPath;
-    const executablePath = path.join(storagePath, 'bin', executableName);
-    await mkdir(path.dirname(executablePath), { recursive: true, mode: 0o700 });
-    await copyFile(bundledPath, executablePath);
-    if (platform !== 'win32') {
-      await chmod(executablePath, 0o700);
-    }
+    const executablePath = await prepareGatewayBinary(
+      bundledPath,
+      path.join(storagePath, 'bin'),
+      executableName,
+      platform,
+    );
 
     const port = await allocateLocalPort();
     const endpoint = `http://127.0.0.1:${port}`;
