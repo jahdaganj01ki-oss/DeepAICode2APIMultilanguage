@@ -29,6 +29,7 @@ und verwendet keine externen Abhängigkeiten.
 | Kontopool | Gruppen-Round-Robin, Ausweichwechsel, Kapazitäts-Backoff und kontobezogene Quotensteuerung |
 | Konten | Browser-Anmeldung über Google, Apple oder E-Mail/Passwort; Import lokaler Desktop-Zugangsdaten oder manueller API-Schlüssel |
 | Konsole | Eingebettete Oberfläche für Konten, Schlüssel, Logs, Statistiken und Einstellungen |
+| VS-Code-Erweiterung | Integrierter Gateway im VSIX, Activity-Bar-Seitenleiste und Copilot-Chat-Provider; keine separate Gateway-Installation |
 | Sicherheit | Schlüsselprüfung, Administratorkennwort, Same-Origin-Schreibschutz und optional verschlüsselte Zustandsdateien |
 | Rückfalltests | 684 Top-Level-Testfälle plus 50 `t.Run`-Untertests, Race-Tests, Linting, Coverage-Gates und Builds |
 
@@ -287,6 +288,7 @@ Die ausführlichen technischen Nachweise und Änderungsverläufe stehen in:
 | [docs/recon.md](docs/recon.md) | Reverse-Engineering, Endpunkte, Header und Reproduktionsschritte |
 | [docs/changes.md](docs/changes.md) | Detaillierte Änderungen und Validierungen |
 | [scripts/README.md](scripts/README.md) | Index der Skripte |
+| [vscode-extension/README.md](vscode-extension/README.md) | VS-Code-Erweiterung für DeepAICode2API-Modelle in GitHub Copilot Chat |
 
 ## 12. Lizenz
 

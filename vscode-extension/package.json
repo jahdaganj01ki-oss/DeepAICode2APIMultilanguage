@@ -1,0 +1,79 @@
+{
+  "name": "deepaicode2api-copilot-models",
+  "displayName": "DeepAICode2API Copilot Models",
+  "description": "Use DeepAICode2API models in GitHub Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "deepaicode2api",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jahdaganj01ki-oss/DeepAICode2APIMultilanguage"
+  },
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onView:deepaiCopilot.settings",
+    "onCommand:deepaiCopilot.manage",
+    "onLanguageModelChatProvider:deepai"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "deepaiCopilot",
+          "title": "DeepAI Models",
+          "icon": "resources/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "deepaiCopilot": [
+        {
+          "id": "deepaiCopilot.settings",
+          "name": "Copilot Model Settings",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "deepaiCopilot.manage",
+        "title": "DeepAICode2API: Configure Copilot Models",
+        "category": "DeepAICode2API"
+      }
+    ],
+    "languageModelChatProviders": [
+      {
+        "vendor": "deepai",
+        "displayName": "DeepAICode2API",
+        "managementCommand": "deepaiCopilot.manage"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "build:gateway": "sh scripts/build-gateway.sh",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "vscode:prepublish": "npm run compile && npm run build:gateway",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.104.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.10"
+  }
+}

@@ -1,0 +1,76 @@
+name: VS Code Extension
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vscode-extension/**"
+      - "go.mod"
+      - "go.sum"
+      - "**/*.go"
+      - ".github/workflows/vscode-extension.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and package VSIX
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vscode-extension/package-lock.json
+
+      - name: Install extension dependencies
+        working-directory: vscode-extension
+        run: npm ci
+
+      - name: Test extension
+        working-directory: vscode-extension
+        run: npm test
+
+      - name: Build VSIX with bundled gateways
+        working-directory: vscode-extension
+        run: npm run package
+
+      - name: Verify VSIX
+        working-directory: vscode-extension
+        run: |
+          VSIX="deepaicode2api-copilot-models-0.1.0.vsix"
+          test -s "$VSIX"
+          unzip -t "$VSIX"
+          for binary in \
+            deepaicode2api-linux-amd64 \
+            deepaicode2api-linux-arm64 \
+            deepaicode2api-darwin-amd64 \
+            deepaicode2api-darwin-arm64 \
+            deepaicode2api-windows-amd64.exe \
+            deepaicode2api-windows-arm64.exe
+          do
+            unzip -Z1 "$VSIX" | grep -Fxq "extension/resources/bin/$binary"
+          done
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepaicode2api-copilot-models-vsix
+          path: vscode-extension/deepaicode2api-copilot-models-0.1.0.vsix
+          if-no-files-found: error
+          retention-days: 30

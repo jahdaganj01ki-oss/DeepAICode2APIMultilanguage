@@ -15,6 +15,10 @@
 *.out
 *.test
 coverage.out
+/vscode-extension/node_modules/
+/vscode-extension/out/
+/vscode-extension/resources/bin/
+/vscode-extension/*.vsix
 
 # 临时文件
 *.tmp
